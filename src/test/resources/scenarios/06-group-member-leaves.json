@@ -1,0 +1,8 @@
+{
+  "name": "Party member leaves (GIM2)",
+  "description": "A group member's party user leaves; their quiet period follows. memberId 2 stands for GIM2.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "GIM2 has logged out.", "note": "heads-up"},
+    {"kind": "userPart", "memberId": 2, "wait": 500, "note": "GIM2 drops from the party"}
+  ]
+}

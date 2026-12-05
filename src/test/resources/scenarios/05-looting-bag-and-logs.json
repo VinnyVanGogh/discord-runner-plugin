@@ -1,0 +1,12 @@
+{
+  "name": "Looting bag fill, then a log basket run",
+  "description": "Items move into the looting bag (container 516), then GIM1 fills a log basket while chopping. Basket and forestry-kit state has no core event; fake it with the plugin's own kind if it matters.",
+  "steps": [
+    {"kind": "container", "id": "INVENTORY", "note": "inventory before", "items": {"LOOTING_BAG_ITEM": 1, "SHARK": 10, "DRAGON_BONES": 12, "COINS": 120000}},
+    {"kind": "container", "id": "LOOTING_BAG", "wait": 600, "note": "bag contents", "items": {"DRAGON_BONES": 12, "COINS": 120000}},
+    {"kind": "container", "id": "INVENTORY", "wait": 100, "note": "inventory after", "items": {"LOOTING_BAG_ITEM": 1, "SHARK": 10}},
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 61, "xp": 290000, "wait": 1500, "note": "chopping oaks"},
+    {"kind": "container", "id": "INVENTORY", "wait": 600, "note": "oak logs in the pack", "items": {"OAK_LOGS": 28}},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Your inventory is too full to hold any more oak logs.", "wait": 300}
+  ]
+}

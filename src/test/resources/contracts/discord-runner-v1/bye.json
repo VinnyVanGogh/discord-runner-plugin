@@ -1,0 +1,8 @@
+{
+  "namespace": "discord-runner",
+  "name": "bye",
+  "data": {
+    "v": 1,
+    "source": "gim-utilities"
+  }
+}

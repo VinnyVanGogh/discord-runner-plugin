@@ -1,0 +1,26 @@
+.gradle
+build
+.idea/
+.project
+.settings/
+.classpath
+nbactions.xml
+nb-configuration.xml
+nbproject/
+
+# Agent instructions and working notes, not part of the plugin. The published
+# repo is what a Hub reviewer reads; preflight.sh fails if any of these are
+# tracked.
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.staypoint/
+
+# Plugin Hub watcher state. Local to this machine.
+.hubwatch.state.json
+
+# Measurement captures taken from a live client name real accounts. Keep the
+# conclusions in BRIEF.md and the raw data out of the published repo.
+docs/measurements/*.csv

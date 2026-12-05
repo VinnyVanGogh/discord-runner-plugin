@@ -1,0 +1,8 @@
+{
+  "name": "Showcase: Boss personal best",
+  "description": "Preview a boss personal best in Discord. Chat texts follow the game's wording; re-check them against the client if a plugin parses them.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Your Vorkath kill count is: 250.", "note": "kill count"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Fight duration: <col=ff0000>1:12.60</col> (new personal best).", "wait": 200, "note": "personal best"}
+  ]
+}

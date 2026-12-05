@@ -1,0 +1,10 @@
+{
+  "name": "Jewellery charges tick down",
+  "description": "Equipped ring and amulet, then the charge messages as they are used up.",
+  "steps": [
+    {"kind": "container", "id": "EQUIPMENT", "note": "worn jewellery", "items": {"RING_OF_DUELING_8": 1, "AMULET_OF_GLORY_6": 1}},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Your ring of dueling has 7 charges left.", "wait": 800},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Your amulet of glory has 5 charges left.", "wait": 800},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Your amulet of glory has 4 charges left.", "wait": 800}
+  ]
+}

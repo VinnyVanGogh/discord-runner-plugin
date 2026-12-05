@@ -1,0 +1,9 @@
+{
+  "name": "Showcase: Level 99",
+  "description": "Preview a level 99 announcement in Discord. The stat event carries the level and xp; the chat line is the game's level-up message.",
+  "steps": [
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 98, "xp": 12900000, "note": "98"},
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 99, "xp": 13034431, "wait": 800, "note": "99"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Congratulations, you've just advanced your Woodcutting level. You are now level 99.", "wait": 100, "note": "level up"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Valuable drop, pet and collection log",
+  "description": "A whip drop lands in the inventory, the collection log announces it, then a pet drops. Chat texts follow the game's wording; re-check them against the client if a plugin parses them.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Valuable drop: Abyssal whip (2,010,000 coins)", "note": "valuable drop"},
+    {"kind": "container", "id": "INVENTORY", "wait": 300, "items": {"SHARK": 6, "ABYSSAL_WHIP": 1, "COINS": 9100}},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "New item added to your collection log: Abyssal whip", "wait": 400, "note": "collection log"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "You have a funny feeling like you're being followed.", "wait": 3000, "note": "pet drop"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Showcase: Collection log slot",
+  "description": "Preview a collection log announcement in Discord. Chat texts follow the game's wording; re-check them against the client if a plugin parses them.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "New item added to your collection log: Abyssal whip", "note": "collection log slot"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Collection log: 412/1477", "wait": 500, "note": "log progress"}
+  ]
+}

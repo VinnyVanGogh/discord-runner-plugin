@@ -1,0 +1,10 @@
+{
+  "name": "Showcase: Twisted bow from Chambers of Xeric (purple)",
+  "description": "Preview a purple raid drop in Discord. Chat texts follow the game's wording; re-check them against the client if a plugin parses them. 20997 is the Twisted bow's item id.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Congratulations - your raid is complete!", "note": "raid complete"},
+    {"kind": "chat", "type": "FRIENDSCHATNOTIFICATION", "message": "<col=ef20ff>Special loot:</col> GIM1 - Twisted bow", "wait": 600, "note": "purple"},
+    {"kind": "container", "id": "INVENTORY", "wait": 300, "items": {"SHARK": 4, "20997": 1, "COINS": 25000}},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "New item added to your collection log: Twisted bow", "wait": 400, "note": "collection log"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Level-up streak: GIM1 trains woodcutting",
+  "description": "Three stat updates as GIM1 chops willows: ordinary xp, a level-up, then the next level.",
+  "steps": [
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 59, "xp": 258000, "note": "baseline"},
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 60, "xp": 273742, "wait": 1500, "note": "level 60"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "Congratulations, you've just advanced your Woodcutting level. You are now level 60.", "wait": 100},
+    {"kind": "stat", "skill": "WOODCUTTING", "level": 60, "xp": 281000, "wait": 2500, "note": "more xp, same level"},
+    {"kind": "stat", "skill": "FIREMAKING", "level": 52, "xp": 150100, "wait": 1500, "note": "burning the logs"}
+  ]
+}

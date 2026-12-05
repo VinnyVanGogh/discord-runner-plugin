@@ -1,0 +1,11 @@
+{
+  "name": "Bank visit: GIM1 deposits a haul",
+  "description": "GIM1 opens the bank with a full-ish inventory, the bank container updates, then the bank closes.",
+  "steps": [
+    {"kind": "container", "id": "INVENTORY", "note": "arrives with loot", "items": {"SHARK": 14, "DRAGON_BONES": 9, "COINS": 48200, "ABYSSAL_WHIP": 1}},
+    {"kind": "widgetLoaded", "group": "BANK_GROUP", "wait": 600, "note": "bank opens"},
+    {"kind": "container", "id": "BANK", "wait": 400, "note": "bank contents", "items": {"COINS": 1250000, "SHARK": 120, "LOBSTER": 40, "RUNE_SCIMITAR": 2, "PRAYER_POTION_4": 18}},
+    {"kind": "container", "id": "INVENTORY", "wait": 800, "note": "deposit all", "items": {"COINS": 48200}},
+    {"kind": "widgetClosed", "group": "BANK_GROUP", "wait": 600, "note": "bank closes"}
+  ]
+}

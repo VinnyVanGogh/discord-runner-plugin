@@ -1,0 +1,8 @@
+{
+  "name": "Showcase: Pet drop",
+  "description": "Preview a pet announcement in Discord. Chat texts follow the game's wording; re-check them against the client if a plugin parses them.",
+  "steps": [
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "You have a funny feeling like you're being followed.", "note": "pet, follows you"},
+    {"kind": "chat", "type": "GAMEMESSAGE", "message": "New item added to your collection log: Pet rock", "wait": 500, "note": "collection log"}
+  ]
+}
