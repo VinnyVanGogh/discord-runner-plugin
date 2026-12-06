@@ -23,8 +23,7 @@ import java.util.regex.Pattern;
 final class DiscordWebhook
 {
 	/** The third-party-server warning AGENTS.md asks for on a setting that sends anything off the client. */
-	static final String WARNING = "This feature submits your IP address to a 3rd-party server not controlled or"
-		+ " verified by RuneLite developers";
+	static final String WARNING = "This feature submits your IP address to a 3rd-party server not controlled or verified by RuneLite developers";
 	static final String USERNAME = "Discord Runner";
 	static final String SCREENSHOT = "screenshot.png";
 	/** The second picture of a drop's post: the inventory once it was picked up. */
