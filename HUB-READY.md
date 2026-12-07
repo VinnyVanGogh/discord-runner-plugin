@@ -43,7 +43,7 @@ Run with `./gradlew run` (developer client), or from the built jar. Use a throwa
 5. Send three same-kind events within "Group posts": confirm one edited message.
 6. Turn on "Attach a screenshot": confirm a screenshot on your own post only. Die once: confirm the grave picture follows "Grave picture". Pick up a drop with "Add picked-up screenshot" on: confirm the second shot appears.
 7. Confirm the "Group status" board posts, edits, and (next day, or by changing the setting) reposts and deletes the old one.
-8. Restart the client mid-streak: confirm edits continue on the same Discord message (files in `.runelite/plugin-data/discord-runner`; files left in the old `discord-relay` folder are read once while the new one is empty).
+8. Restart the client mid-streak: confirm edits continue on the same Discord message (files in `.runelite/plugin-data/discord-runner`).
 9. Upgrade path: with GIM Utilities Discord settings present, first start copies them (webhooks kept); GIM's own values are unchanged. On a profile that has settings under the old `discord-relay` group, they appear under Discord Runner and the old values stay.
 10. Rate limit: fire many events quickly; confirm at most 20 requests a minute and no crash. Disable the plugin; confirm shutdown does not hang the client.
 11. Turn Post to Discord off: confirm nothing is sent.

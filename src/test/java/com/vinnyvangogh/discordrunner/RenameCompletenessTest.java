@@ -15,7 +15,7 @@ import org.junit.Test;
 
 /**
  * The plugin was renamed from Discord Relay to Discord Runner before it reached the Plugin Hub. Nothing under
- * src/main may still use the old name, except the one-time copy of the old config group and data directory.
+ * src/main may still use the old name, except the one-time copy of the old config group.
  */
 public class RenameCompletenessTest
 {
