@@ -114,7 +114,7 @@ class RelayEngine
 	private final StatusBoard board = new StatusBoard();
 	private final Object digestLock = new Object();
 
-	private Callable<Filepath> pluginDirectory;
+	Callable<Filepath> pluginDirectory;
 	private DiscordSender sender;
 	private LevelPosts levels;
 	private volatile boolean levelsLoaded;
@@ -692,18 +692,11 @@ class RelayEngine
 	}
 
 	/** A plugin data file's text; null when it is missing or unreadable. */
-	private String readData(String file)
+	String readData(String file)
 	{
 		try
 		{
-			String own = PluginFiles.read(dataFile(file));
-			if (own != null)
-			{
-				return own;
-			}
-			// Pre-rename data directory, read while the new one has no such file; the next write goes to the new one.
-			return PluginFiles.read(pluginDirectory.call().getParent().joinSegment(LegacyGroupCopy.OLD_DIR)
-				.joinSegment(file));
+			return PluginFiles.read(dataFile(file));
 		}
 		catch (Exception e)
 		{

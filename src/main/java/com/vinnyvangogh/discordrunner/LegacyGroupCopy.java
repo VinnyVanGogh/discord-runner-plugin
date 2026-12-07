@@ -6,15 +6,12 @@ import java.util.List;
  * The plugin was called Discord Relay before it reached the Plugin Hub. This copies that name's config group into
  * {@link DiscordRunnerConfig#GROUP} once, so the settings already on a test profile survive the rename. Copy only:
  * the old group is read and never written or deleted, and a value already set in the new group is never replaced.
- * The one place in src/main that may name the old group and data directory (RenameCompletenessTest).
+ * The one place in src/main that may name the old group (RenameCompletenessTest).
  */
 final class LegacyGroupCopy
 {
 	/** The pre-rename config group. Read only. */
 	static final String OLD_GROUP = "discord-relay";
-
-	/** The pre-rename plugin data directory, a sibling of the current one. Read only. */
-	static final String OLD_DIR = "discord-relay";
 
 	/** Set in the new group once its settings have been copied (or there were none). */
 	static final String KEY_COPIED = "copiedFromOldGroup";

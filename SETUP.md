@@ -2,8 +2,7 @@
 
 Renamed from Discord Relay: the package, classes, config group (`discord-runner`), `PluginMessage` namespace and
 data directory all moved. `LegacyGroupCopy` copies the old `discord-relay` config group and RS-profile digest
-keys once; `RelayEngine` falls back to reading data files from the old `discord-relay` directory while the new
-one has none. Old values are never written or deleted.
+keys once; old values are never written or deleted.
 
 The README is for players and stays short. Everything else lives here.
 
@@ -49,7 +48,7 @@ Code map:
 
 ## Files on disk
 
-The plugin writes its files only in its own data directory (`.runelite/plugin-data/discord-runner`) through
+The plugin reads and writes its files only in its own data directory (`.runelite/plugin-data/discord-runner`) through
 RuneLite's `Filepath` API (`PluginFiles`): `status-board.txt` (live board message ids keyed by webhook id, never
 by token), `level-streaks.txt` and `grouped-posts.txt` (open edited posts, so a restart keeps editing them).
 

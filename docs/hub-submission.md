@@ -33,11 +33,10 @@ warning=This plugin posts events from your plugins to Discord webhooks you enter
 
 | # | Severity | Location | Finding & required action |
 | --- | --- | --- | --- |
-| 1 | **Code fix required (R02 — Filepath API)** | `src/main/java/com/vinnyvangogh/discordrunner/RelayEngine.java:705-706` | `pluginDirectory.call().getParent().joinSegment(LegacyGroupCopy.OLD_DIR).joinSegment(file)` traverses up out of `getPluginDirectory()` via `getParent()` to read from sibling directory `discord-relay`. RuneLite's Filepath API expects plugins to stay within `getPluginDirectory()` (using `@PluginDescriptor(legacyDataDirectory = ...)` only for previously published Hub plugins). Because `discord-relay` was never published to the Hub, remove this `getParent()` fallback before submitting. |
-| 2 | **Pre-submission gate (screenshots)** | `docs/images/` | No README/UI screenshots exist for the current version (only `icon-source.png` and `.gitkeep`). Capture the shots in [docs/screenshots-todo.md](screenshots-todo.md) with placeholder names `GIM1`/`GIM2` only and no webhook URLs. |
-| 3 | **Pre-submission gate (manifest `warning=`)** | `plugins/discord-runner` (in `runelite/plugin-hub`) | Outbound HTTP calls to Discord webhooks require a `warning=` line in the Hub manifest (drafted in Section 1 above), in addition to the opt-in `@ConfigItem(warning = ...)` already in `DiscordRunnerConfig.java:49-55, 61-63` and confirmation dialog in `ConnectionsPanel.java:198-206`. |
-| 4 | **Pre-submission gate (repo & slug)** | `runelite-plugin.properties:1-7`, `settings.gradle:1` | Confirm the GitHub repo is **public**, its URL matches `repository=`, and slug `discord-runner` is free on the live Hub index. |
-| 5 | **Reviewer context (companion plugin)** | `src/main/java/com/vinnyvangogh/discordrunner/DiscordRunnerPlugin.java:16-19`, `RelayEngine.java:207-268` | Discord Runner emits no events on its own — it receives events from other plugins over RuneLite's `PluginMessage` bus (`discord-runner` namespace). Keep the open-contract explanation and companion-plugin context clear in the Hub PR body (Section 3 below), and coordinate submission order with any companion sender plugin. |
+| 1 | **Pre-submission gate (screenshots)** | `docs/images/` | No README/UI screenshots exist for the current version (only `icon-source.png` and `.gitkeep`). Capture the shots in [docs/screenshots-todo.md](screenshots-todo.md) with placeholder names `GIM1`/`GIM2` only and no webhook URLs. |
+| 2 | **Pre-submission gate (manifest `warning=`)** | `plugins/discord-runner` (in `runelite/plugin-hub`) | Outbound HTTP calls to Discord webhooks require a `warning=` line in the Hub manifest (drafted in Section 1 above), in addition to the opt-in `@ConfigItem(warning = ...)` already in `DiscordRunnerConfig.java:49-55, 61-63` and confirmation dialog in `ConnectionsPanel.java:198-206`. |
+| 3 | **Pre-submission gate (repo & slug)** | `runelite-plugin.properties:1-7`, `settings.gradle:1` | Confirm the GitHub repo is **public**, its URL matches `repository=`, and slug `discord-runner` is free on the live Hub index. |
+| 4 | **Reviewer context (companion plugin)** | `src/main/java/com/vinnyvangogh/discordrunner/DiscordRunnerPlugin.java:16-19`, `RelayEngine.java:207-268` | Discord Runner emits no events on its own — it receives events from other plugins over RuneLite's `PluginMessage` bus (`discord-runner` namespace). Keep the open-contract explanation and companion-plugin context clear in the Hub PR body (Section 3 below), and coordinate submission order with any companion sender plugin. |
 
 ### Non-blocking code & repo hygiene findings (reported for cleanup)
 
@@ -51,6 +50,7 @@ warning=This plugin posts events from your plugins to Discord webhooks you enter
 ### Mechanical Plugin Hub checks passed (verified at `9bc510c`)
 
 - **R01 (`javax.sound`)**: pass — none used.
+- **R02 (Filepath API)**: pass — reads and writes stay within `getPluginDirectory()` via `PluginFiles` (pre-rename sibling-directory `getParent()` fallback removed; covered by `RelayEngineDataTest`).
 - **R03 (`Filepath.Unchecked`)**: pass — none used.
 - **R04 (`Class.getResource`)**: pass — resources loaded via `ImageUtil.loadImageResource` (`DiscordRunnerPlugin.java:121`) and `getResourceAsStream` (`GimText.java:70`).
 - **R05 (200k token automatic-review limit)**: pass — `python3 tools/tokens.py` reports **~64,781 bot-estimated tokens** (56,576 raw chars/4), well under the 200,000 limit.
@@ -74,13 +74,13 @@ warning=This plugin posts events from your plugins to Discord webhooks you enter
   - `LICENSE`: BSD-2-Clause.
   - Dependencies: zero non-RuneLite dependencies (`compileOnly` `runelite-client:1.13.8` and Lombok; JUnit in tests).
   - `runelite-plugin.properties`: all required keys populated, `version=` empty, `build=standard`.
-  - `./gradlew test`: **403 tests, 0 failures, 0 errors, 0 skipped** (including `HubRulesTest`, `PluginIconTest`, `NoGimWordingTest`, `RenameCompletenessTest`, `RelayContractTest`).
+  - `./gradlew test`: **405 tests, 0 failures, 0 errors, 0 skipped** (including `HubRulesTest`, `PluginIconTest`, `NoGimWordingTest`, `RenameCompletenessTest`, `RelayContractTest`, `RelayEngineDataTest`).
 
 ---
 
 ## 3. Plugin Hub PR body draft
 
-> **Reminder:** Write/verify the PR body **last**, against the exact commit placed in `plugins/discord-runner`. In particular, resolve the `RelayEngine.java:705-706` Filepath finding above before opening the Hub PR so the Compliance section below holds verbatim.
+> **Reminder:** Write/verify the PR body **last**, against the exact commit placed in `plugins/discord-runner`.
 
 ```markdown
 **Discord Runner** is a standalone Discord webhook delivery plugin that posts events sent by other RuneLite plugins over RuneLite's `PluginMessage` event bus. It manages named webhook connections in a sidebar panel and turns incoming plugin events into rich Discord embeds with item thumbnails, optional screenshots, in-place edited streaks/grouped posts, a live online status board, and a daily digest.
@@ -114,7 +114,7 @@ Bolting an inter-plugin `PluginMessage` protocol, group-storage netting, and a l
 ### Verification
 
 - **Token count:** ~64,781 bot-estimated tokens (`tools/tokens.py`), well under the 200,000 automatic-review limit.
-- **Unit tests:** 403 passing tests (`./gradlew test`, 0 failures, 0 skipped), including `HubRulesTest`, `RelayContractTest`, `ConnectionsTest`, `ConnectionShareTest`, `DiscordSenderTest`, `StatusBoardTest`, `DigestPostTest`, and `ChatCropTest`.
+- **Unit tests:** 405 passing tests (`./gradlew test`, 0 failures, 0 skipped), including `HubRulesTest`, `RelayContractTest`, `RelayEngineDataTest`, `ConnectionsTest`, `ConnectionShareTest`, `DiscordSenderTest`, `StatusBoardTest`, `DigestPostTest`, and `ChatCropTest`.
 - **Icon:** 48×48 RGBA PNG (`icon.png`, 2,474 bytes).
 
 ### Compliance
@@ -132,5 +132,5 @@ Bolting an inter-plugin `PluginMessage` protocol, group-storage netting, and a l
 - **Build:** `build=standard`.
 - **Licence:** BSD-2-Clause.
 - **Threading:** `onPluginMessage` stores volatile settings and dispatches event handling to `ClientThread`; screenshot PNG encoding runs on the injected `ScheduledExecutorService`; a 1-second `ScheduledExecutorService` task pumps per-webhook queues, edited threads, the live board, and the digest schedule; HTTP uses injected `OkHttpClient.enqueue`; `shutDown()` unregisters from `EventBus`, cancels the timer with `cancel(false)`, clears queues, and never blocks.
-- **Tests:** 403 passing JUnit tests.
+- **Tests:** 405 passing JUnit tests.
 ```
