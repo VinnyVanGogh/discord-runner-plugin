@@ -27,7 +27,11 @@ Manage your webhooks in the **Discord Runner** sidebar panel:
   never the URL itself. **Import** adds or updates connections by name, keeping any matching local webhook and
   leaving unmatched ones off and marked *Needs webhook* until you paste a URL and save.
 
+![Discord connections sidebar panel](docs/images/connections.png)
+
 ## Settings
+
+![Discord Runner settings panel](docs/images/settings.png)
 
 | Setting | Default | What it does |
 | --- | --- | --- |

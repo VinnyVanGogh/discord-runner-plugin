@@ -15,7 +15,7 @@ Legend: **done** = already fine, **fixed** = fixed in this PR, **BOARD** = only 
 | 2 | Plugin repo is public | BOARD | not verifiable from the run (no network); confirm `github.com/VinnyVanGogh/discord-runner-plugin` is public (after the repo rename) |
 | 3 | `icon.png` real PNG, max 48x72 | **BOARD** | current file is the scaffold's 1x1 placeholder (67 bytes). Replace with a real 48x48 PNG. Not fixable here: a run cannot author a binary image |
 | 4 | README matches what ships | fixed | removed a `![Discord Runner](docs/images/hero.png)` link to an image that does not exist. Settings table and limits match `DiscordRunnerConfig` (32 `keyName`s) as of this commit |
-| 5 | README/SETUP screenshots retaken for this version | **BOARD** | `docs/images/` is empty. Take 1-2 shots with placeholder names (`GIM1`, `Member 1`): the settings panel, and one Discord post. Add them to README if wanted; they are optional for acceptance |
+| 5 | README/SETUP screenshots retaken for this version | **done** | `docs/images/connections.png` (sidebar panel with IP warning and masked webhook URLs) and `docs/images/settings.png` (plugin configuration panel) committed, metadata-stripped, and linked in `README.md`. Sample Discord post-embed shot was skipped; optional remaining shots are in `docs/screenshots-todo.md` |
 | 6 | SETUP.md matches the code | done | build commands, `PluginMessage` contract, files on disk, GIM migration all match the sources |
 | 7 | LICENSE (BSD-2-Clause) at repo root | done | `LICENSE`, "BSD 2-Clause License", 2026 VinnyVanGogh |
 | 8 | Third-party attribution | done | no OSRS Wiki data (CC BY-NC-SA) is used or bundled. Item icons come from `static.runelite.net` (RuneLite's own CDN). The only bundled resource is `easter-eggs.txt` (own text) |
