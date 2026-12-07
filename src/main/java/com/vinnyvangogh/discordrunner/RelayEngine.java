@@ -440,11 +440,6 @@ class RelayEngine
 
 	private void migrate()
 	{
-		int renamed = LegacyGroupCopy.settings(store());
-		if (renamed > 0)
-		{
-			log.debug("copied {} settings from the pre-rename group", renamed);
-		}
 		int copied = GimMigration.settings(store());
 		if (copied > 0)
 		{
@@ -452,22 +447,10 @@ class RelayEngine
 		}
 	}
 
-	private LegacyGroupCopy.Store store()
+	private GimMigration.Store store()
 	{
-		return new LegacyGroupCopy.Store()
+		return new GimMigration.Store()
 		{
-			@Override
-			public List<String> keys(String group)
-			{
-				String prefix = group + ".";
-				List<String> keys = new ArrayList<>();
-				for (String full : configManager.getConfigurationKeys(prefix))
-				{
-					keys.add(full.substring(prefix.length()));
-				}
-				return keys;
-			}
-
 			@Override
 			public String get(String group, String key)
 			{
@@ -726,7 +709,6 @@ class RelayEngine
 	/** Client thread, at a login or profile change: this profile's held digest, GIM's carried over once. */
 	private void loggedIn()
 	{
-		LegacyGroupCopy.digest(store());
 		GimMigration.digest(store());
 		String lines = configManager.getRSProfileConfiguration(DiscordRunnerConfig.GROUP, GimMigration.DIGEST_KEY);
 		String last = configManager.getRSProfileConfiguration(DiscordRunnerConfig.GROUP,

@@ -1,8 +1,7 @@
 # Discord Runner: setup and development
 
 Renamed from Discord Relay: the package, classes, config group (`discord-runner`), `PluginMessage` namespace and
-data directory all moved. `LegacyGroupCopy` copies the old `discord-relay` config group and RS-profile digest
-keys once; old values are never written or deleted.
+data directory all moved.
 
 The README is for players and stays short. Everything else lives here.
 
@@ -37,7 +36,7 @@ Code map:
 | `ConnectionsPanel`, `Connections`, `Connection`, `ConnectionShare` | Sidebar UI for unlimited named connections (up to 100), event routing, and URL-free SHA-256 Export/Import (64 KB / depth-6 limit) |
 | `RelayEngine` | Receives `PluginMessage` events; coordinates posting, merging, editing, screenshots, live board and daily digest |
 | `RelayContract` | Reads and writes `discord-runner` v1 messages; builds plain embed posts for any sending plugin |
-| `GimMigration`, `LegacyGroupCopy` | One-time read-only copy of GIM Utilities' (`gimutilities`) and pre-rename (`discord-relay`) settings and held digest |
+| `GimMigration` | One-time read-only copy of GIM Utilities' (`gimutilities`) settings and held digest |
 | `DiscordSender`, `DiscordQueue` | Per-webhook async send queue (`OkHttpClient.enqueue`): `PER_MINUTE` 20, `MAX_QUEUED` 50, 429 `Retry-After`, quiet hours |
 | `DiscordWebhook`, `DiscordMerge`, `DiscordBatch` | Rich embed payloads, moment batching/merging, URL validation and IP warning constant |
 | `LevelPosts`, `LevelThreads`, `EventPosts`, `EventThreads`, `EditedPosts`, `EditedThreads`, `DeathBoard` | Level streaks, grouped posts edited in place, rolling "Recent deaths" board and netted storage visits |

@@ -21,5 +21,4 @@
   old config keys stay, hidden and read-only. The `PluginMessage` contract is unchanged.
 
 - Renamed Discord Relay to Discord Runner (package, classes, config group `discord-runner`, `PluginMessage`
-  namespace `discord-runner`, contract `docs/contracts/discord-runner-v1.md`). Settings under the old
-  `discord-relay` group are copied once on first start, never deleted.
+  namespace `discord-runner`, contract `docs/contracts/discord-runner-v1.md`).
