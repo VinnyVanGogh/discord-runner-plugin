@@ -2,8 +2,6 @@
 
 Posts events from your plugins to Discord webhooks you add
 
-> Renamed from Discord Relay before its Plugin Hub launch. Settings stored under the old `discord-relay` group are copied over once, and never deleted.
-
 ## What it does
 
 Discord Runner posts to your Discord channels for other plugins. A sending plugin hands it events (drops, pets,

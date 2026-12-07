@@ -29,7 +29,7 @@ import net.runelite.client.config.Units;
 @ConfigGroup(DiscordRunnerConfig.GROUP)
 public interface DiscordRunnerConfig extends Config
 {
-	/** Frozen. See the class javadoc. The pre-rename group is copied once by {@link LegacyGroupCopy}. */
+	/** Frozen. See the class javadoc. */
 	String GROUP = "discord-runner";
 
 	/** Frozen. Set once the GIM Utilities settings and digest have been copied in (or there were none). */

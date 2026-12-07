@@ -22,7 +22,7 @@ Legend: **done** = already fine, **fixed** = fixed in this PR, **BOARD** = only 
 | 9 | No reflection, process exec, Desktop, `java.io.File`, `getResource(`, `new Gson`, other HTTP client, `Thread.sleep`, input automation, menu changes, `log.info` | done | grep over `src/main/java` found none; `HubRulesTest` also enforces the file and resource rules in the build |
 | 10 | Network calls | done | only Discord webhook URLs the player adds (regex-limited to `discord.com`/`discordapp.com`/`ptb`/`canary`) and RuneLite's `static.runelite.net` icons, through the injected OkHttpClient. "Post to Discord" defaults to Off and carries the required IP warning (`DiscordWebhook.WARNING`) |
 | 11 | Manifest `warning=` for the third-party call | **BOARD** | `@PluginDescriptor` has no `warning` attribute in RuneLite 1.13.8, so it goes in the Hub manifest. See the manifest below |
-| 12 | Config names fit the panel | done | group `discord-runner` (specific, matches the slug). Frozen once published: never rename a group or `keyName` without a migration. The pre-rename `discord-relay` group is copied once by `LegacyGroupCopy` |
+| 12 | Config names fit the panel | done | group `discord-runner` (specific, matches the slug). Frozen once published: never rename a group or `keyName` without a migration |
 | 13 | Filepath API | done | `@PluginDescriptor(internalName = "discord-runner")`, `getPluginDirectory()` used via `PluginFiles` |
 | 14 | Size vs the 200k-token limit | done | `python3 tools/tokens.py`: bot estimate 46,555 tokens (limit 200,000) |
 | 15 | No agent files tracked | done | `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.staypoint/` are in `.gitignore` and not tracked |
@@ -44,7 +44,7 @@ Run with `./gradlew run` (developer client), or from the built jar. Use a throwa
 6. Turn on "Attach a screenshot": confirm a screenshot on your own post only. Die once: confirm the grave picture follows "Grave picture". Pick up a drop with "Add picked-up screenshot" on: confirm the second shot appears.
 7. Confirm the "Group status" board posts, edits, and (next day, or by changing the setting) reposts and deletes the old one.
 8. Restart the client mid-streak: confirm edits continue on the same Discord message (files in `.runelite/plugin-data/discord-runner`).
-9. Upgrade path: with GIM Utilities Discord settings present, first start copies them (webhooks kept); GIM's own values are unchanged. On a profile that has settings under the old `discord-relay` group, they appear under Discord Runner and the old values stay.
+9. Upgrade path: with GIM Utilities Discord settings present, first start copies them (webhooks kept); GIM's own values are unchanged.
 10. Rate limit: fire many events quickly; confirm at most 20 requests a minute and no crash. Disable the plugin; confirm shutdown does not hang the client.
 11. Turn Post to Discord off: confirm nothing is sent.
 
