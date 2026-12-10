@@ -218,6 +218,21 @@ public interface DiscordRunnerConfig extends Config
 		return "Varrock Herald";
 	}
 
+	/** Frozen. Where the Discord Runner icon sits in the sidebar; lower is nearer the top. */
+	String KEY_SIDEBAR_POSITION = "sidebarPosition";
+
+	/** Where today's icon sits (the priority it was hard-coded to before this setting). */
+	int DEFAULT_SIDEBAR_POSITION = 7;
+
+	@ConfigItem(keyName = KEY_SIDEBAR_POSITION, name = "Sidebar position",
+		description = "Where the Discord Runner icon sits in the sidebar. Lower is nearer the top.",
+		section = discordConnectionSection, position = 23)
+	@Range(min = -99, max = 99)
+	default int sidebarPosition()
+	{
+		return DEFAULT_SIDEBAR_POSITION;
+	}
+
 	// ---- Discord: how to post ----
 
 	@ConfigItem(keyName = KEY_COMBINE_LEVELS, name = "Combine level-ups",
