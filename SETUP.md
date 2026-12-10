@@ -32,7 +32,7 @@ Code map:
 
 | File | Role |
 | --- | --- |
-| `DiscordRunnerPlugin`, `DiscordRunnerConfig` | Plugin entry point, `ClientToolbar` registration, and `discord-runner` config (visible settings plus hidden legacy webhook keys) |
+| `DiscordRunnerPlugin`, `DiscordRunnerConfig` | Plugin entry point, `ClientToolbar` registration (icon priority from `discord-runner.sidebarPosition`, default 7, re-added on change), and `discord-runner` config (visible settings plus hidden legacy webhook keys) |
 | `ConnectionsPanel`, `Connections`, `Connection`, `ConnectionShare` | Sidebar UI for unlimited named connections (up to 100), event routing, and URL-free SHA-256 Export/Import (64 KB / depth-6 limit) |
 | `RelayEngine` | Receives `PluginMessage` events; coordinates posting, merging, editing, screenshots, live board and daily digest |
 | `RelayContract` | Reads and writes `discord-runner` v1 messages; builds plain embed posts for any sending plugin |

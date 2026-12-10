@@ -6,6 +6,8 @@ import java.awt.image.BufferedImage;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
@@ -39,18 +41,20 @@ public class DiscordRunnerPlugin extends Plugin
 	private RelayEngine engine;
 
 	@Inject
-	private ClientToolbar clientToolbar;
+	ClientToolbar clientToolbar;
 
 	@Inject
 	private ConfigManager configManager;
 
 	@Inject
-	private DiscordRunnerConfig config;
+	DiscordRunnerConfig config;
 
 	@Inject
 	private Gson gson;
 
-	private NavigationButton button;
+	NavigationButton button;
+
+	ConnectionsPanel panel;
 
 	@Provides
 	DiscordRunnerConfig provideConfig(ConfigManager configManager)
@@ -63,11 +67,7 @@ public class DiscordRunnerPlugin extends Plugin
 	{
 		// The engine builds the connections (from the old settings on first run) before the panel reads them.
 		engine.startUp(this::getPluginDirectory);
-		button = NavigationButton.builder()
-			.tooltip(NAME)
-			.icon(icon())
-			.priority(7)
-			.panel(new ConnectionsPanel(new ConnectionsPanel.Host()
+		panel = new ConnectionsPanel(new ConnectionsPanel.Host()
 			{
 				@Override
 				public Connections connections()
@@ -98,9 +98,45 @@ public class DiscordRunnerPlugin extends Plugin
 				{
 					configManager.setConfiguration(DiscordRunnerConfig.GROUP, "discordEnabled", on);
 				}
-			}))
-			.build();
+			});
+		button = buildButton(config.sidebarPosition());
 		clientToolbar.addNavigation(button);
+	}
+
+	/** A sidebar button at {@code priority} for the one connections panel, with the plugin icon. */
+	NavigationButton buildButton(int priority)
+	{
+		return NavigationButton.builder()
+			.tooltip(NAME)
+			.icon(icon())
+			.priority(priority)
+			.panel(panel)
+			.build();
+	}
+
+	@Subscribe
+	public void onConfigChanged(ConfigChanged event)
+	{
+		if (!DiscordRunnerConfig.GROUP.equals(event.getGroup())
+			|| !DiscordRunnerConfig.KEY_SIDEBAR_POSITION.equals(event.getKey()) || button == null)
+		{
+			return;
+		}
+		// Swap the button; the panel and its state are reused.
+		removeButton(button);
+		button = buildButton(config.sidebarPosition());
+		addButton(button);
+	}
+
+	/** Seams over the toolbar (ClientToolbar cannot be subclassed), so a test can watch the swap. */
+	void addButton(NavigationButton b)
+	{
+		clientToolbar.addNavigation(b);
+	}
+
+	void removeButton(NavigationButton b)
+	{
+		clientToolbar.removeNavigation(b);
 	}
 
 	@Override
@@ -111,6 +147,7 @@ public class DiscordRunnerPlugin extends Plugin
 			clientToolbar.removeNavigation(button);
 			button = null;
 		}
+		panel = null;
 		// Never blocks: the engine cancels its timer with cancel(false) and drops unsent posts.
 		engine.shutDown();
 	}
