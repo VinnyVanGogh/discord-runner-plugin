@@ -1,67 +1,57 @@
 package com.vinnyvangogh.discordrunner;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
-import java.util.ArrayList;
-import java.util.List;
-import net.runelite.client.events.ConfigChanged;
+import java.lang.reflect.Method;
+import net.runelite.client.config.ConfigItem;
 import net.runelite.client.ui.NavigationButton;
 import org.junit.Test;
 
+/**
+ * Guards the removal of the "Sidebar position" setting: RuneLite's own drag order replaces it, so the icon has a
+ * fixed priority and an old {@code discord-runner.sidebarPosition} value left in a profile is simply ignored.
+ */
 public class SidebarPositionTest
 {
-	/** Records every add and remove the plugin sends to the toolbar. */
-	static final class Recorder extends DiscordRunnerPlugin
+	private static final String REMOVED_KEY = "sidebarPosition";
+
+	@Test
+	public void configHasNoSidebarPositionItem()
 	{
-		final List<NavigationButton> added = new ArrayList<>();
-		final List<NavigationButton> removed = new ArrayList<>();
-
-		@Override
-		void addButton(NavigationButton button)
+		for (Method m : DiscordRunnerConfig.class.getDeclaredMethods())
 		{
-			added.add(button);
+			ConfigItem item = m.getAnnotation(ConfigItem.class);
+			if (item != null)
+			{
+				assertTrue("config still declares " + item.keyName(), !REMOVED_KEY.equals(item.keyName()));
+			}
+			assertTrue("config still has method " + m.getName(), !REMOVED_KEY.equals(m.getName()));
 		}
-
-		@Override
-		void removeButton(NavigationButton button)
-		{
-			removed.add(button);
-		}
-	}
-
-	private static ConfigChanged changed(String group, String key)
-	{
-		ConfigChanged e = new ConfigChanged();
-		e.setGroup(group);
-		e.setKey(key);
-		return e;
 	}
 
 	@Test
-	public void defaultIsSeven()
+	public void pluginUsesFixedPriorityAndDoesNotRebuildTheNavOnConfigChange()
 	{
-		DiscordRunnerConfig config = new DiscordRunnerConfig()
+		assertEquals(7, DiscordRunnerPlugin.NAV_PRIORITY);
+		for (Method m : DiscordRunnerPlugin.class.getDeclaredMethods())
+		{
+			assertTrue("plugin still has " + m.getName(), !"onConfigChanged".equals(m.getName()));
+		}
+	}
+
+	/** A stale stored sidebarPosition is never read, so startup-time button building is unaffected by it. */
+	@Test
+	public void buttonIsBuiltAtFixedPriorityWithAnOldValueInConfig()
+	{
+		DiscordRunnerPlugin plugin = new DiscordRunnerPlugin();
+		// Any config object works: the plugin must not consult a stored sidebarPosition at all.
+		plugin.config = new DiscordRunnerConfig()
 		{
 		};
-		assertEquals(7, config.sidebarPosition());
-	}
-
-	/** The key is a constant on the config group (the item's keyName uses it), so no reflection is needed. */
-	@Test
-	public void keyIsDeclaredOnTheConfigGroup()
-	{
-		assertEquals("sidebarPosition", DiscordRunnerConfig.KEY_SIDEBAR_POSITION);
-		assertEquals("discord-runner", DiscordRunnerConfig.GROUP);
-		assertEquals(7, DiscordRunnerConfig.DEFAULT_SIDEBAR_POSITION);
-	}
-
-	private static ConnectionsPanel newPanel()
-	{
-		return new ConnectionsPanel(new ConnectionsPanel.Host()
+		plugin.panel = new ConnectionsPanel(new ConnectionsPanel.Host()
 		{
 			@Override
 			public Connections connections()
@@ -91,55 +81,11 @@ public class SidebarPositionTest
 			{
 			}
 		});
-	}
 
-	@Test
-	public void changeSwapsTheButtonKeepingThePanel()
-	{
-		Recorder rec = new Recorder();
-		DiscordRunnerPlugin plugin = rec;
-		final int[] position = {7};
-		plugin.config = new DiscordRunnerConfig()
-		{
-			@Override
-			public int sidebarPosition()
-			{
-				return position[0];
-			}
-		};
-		plugin.panel = newPanel();
-		plugin.button = plugin.buildButton(7);
-		NavigationButton old = plugin.button;
-		rec.addButton(old);
+		NavigationButton button = plugin.buildButton();
 
-		position[0] = -3;
-		plugin.onConfigChanged(changed("discord-runner", "sidebarPosition"));
-
-		assertEquals(1, rec.removed.size());
-		assertSame(old, rec.removed.get(0));
-		assertEquals(2, rec.added.size());
-		NavigationButton next = rec.added.get(1);
-		assertNotSame(old, next);
-		assertEquals(-3, next.getPriority());
-		assertSame(old.getPanel(), next.getPanel());
-		assertSame(next, plugin.button);
-	}
-
-	@Test
-	public void otherKeysAndGroupsAreIgnored()
-	{
-		Recorder rec = new Recorder();
-		DiscordRunnerPlugin plugin = rec;
-		plugin.config = new DiscordRunnerConfig()
-		{
-		};
-		plugin.panel = newPanel();
-		plugin.button = plugin.buildButton(7);
-
-		plugin.onConfigChanged(changed("discord-runner", "discordEnabled"));
-		plugin.onConfigChanged(changed("other", "sidebarPosition"));
-
-		assertTrue(rec.added.isEmpty());
-		assertTrue(rec.removed.isEmpty());
+		assertNotNull(button);
+		assertEquals(7, button.getPriority());
+		assertEquals(DiscordRunnerPlugin.NAME, button.getTooltip());
 	}
 }
