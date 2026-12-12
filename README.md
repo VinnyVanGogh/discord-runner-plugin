@@ -36,7 +36,6 @@ Manage your webhooks in the **Discord Runner** sidebar panel:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Post to Discord | Off | Post events other plugins send to your connections. Sends your IP address to Discord, a 3rd-party server. |
-| Sidebar position (`discord-runner.sidebarPosition`) | 7 | Where the Discord Runner icon sits in the sidebar (-99 to 99). Lower is nearer the top. Changes apply at once. |
 | Combine level-ups | 60 min | Levels within this window (0–240 min) edit one message, one card per skill (up to 10 cards). 0 is off. |
 | Group posts (minutes) | 30 min | Same-kind events within this window (0–240 min) edit one message, up to 10 cards. Storage nets totals; deaths fold older rows into a *Recent deaths* card. 0 is off. |
 | Attach a screenshot | Off | Attach a game screenshot to each of your own posts. |

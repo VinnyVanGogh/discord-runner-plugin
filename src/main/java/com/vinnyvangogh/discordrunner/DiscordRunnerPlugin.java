@@ -6,8 +6,6 @@ import java.awt.image.BufferedImage;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.config.ConfigManager;
-import net.runelite.client.eventbus.Subscribe;
-import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
@@ -36,6 +34,9 @@ public class DiscordRunnerPlugin extends Plugin
 {
 	/** The name chat lines lead with. */
 	static final String NAME = "Discord Runner";
+
+	/** Fixed sidebar priority; the player reorders the icon by dragging it (RuneLite remembers the order). */
+	static final int NAV_PRIORITY = 7;
 
 	@Inject
 	private RelayEngine engine;
@@ -99,44 +100,19 @@ public class DiscordRunnerPlugin extends Plugin
 					configManager.setConfiguration(DiscordRunnerConfig.GROUP, "discordEnabled", on);
 				}
 			});
-		button = buildButton(config.sidebarPosition());
+		button = buildButton();
 		clientToolbar.addNavigation(button);
 	}
 
-	/** A sidebar button at {@code priority} for the one connections panel, with the plugin icon. */
-	NavigationButton buildButton(int priority)
+	/** A sidebar button at the fixed {@link #NAV_PRIORITY} for the one connections panel, with the plugin icon. */
+	NavigationButton buildButton()
 	{
 		return NavigationButton.builder()
 			.tooltip(NAME)
 			.icon(icon())
-			.priority(priority)
+			.priority(NAV_PRIORITY)
 			.panel(panel)
 			.build();
-	}
-
-	@Subscribe
-	public void onConfigChanged(ConfigChanged event)
-	{
-		if (!DiscordRunnerConfig.GROUP.equals(event.getGroup())
-			|| !DiscordRunnerConfig.KEY_SIDEBAR_POSITION.equals(event.getKey()) || button == null)
-		{
-			return;
-		}
-		// Swap the button; the panel and its state are reused.
-		removeButton(button);
-		button = buildButton(config.sidebarPosition());
-		addButton(button);
-	}
-
-	/** Seams over the toolbar (ClientToolbar cannot be subclassed), so a test can watch the swap. */
-	void addButton(NavigationButton b)
-	{
-		clientToolbar.addNavigation(b);
-	}
-
-	void removeButton(NavigationButton b)
-	{
-		clientToolbar.removeNavigation(b);
 	}
 
 	@Override
